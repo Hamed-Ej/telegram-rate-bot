@@ -1,0 +1,11 @@
+# Shell scripts and systemd units must keep LF endings on the Linux VM.
+*.sh        text eol=lf
+*.service   text eol=lf
+*.timer     text eol=lf
+
+# Windows helpers stay CRLF.
+*.ps1       text eol=crlf
+*.bat       text eol=crlf
+
+# Python is fine either way; normalize to LF.
+*.py        text eol=lf

@@ -1,0 +1,7 @@
+# local secrets and runtime artifacts
+.env
+state.json
+bot.log
+profile.png
+deploy/stage/
+__pycache__/

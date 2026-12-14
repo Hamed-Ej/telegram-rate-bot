@@ -1,0 +1,14 @@
+[Unit]
+Description=Run the Telegram rate bot every hour
+Documentation=file:///srv/rate-bot/README.md
+Requires=rate-bot.service
+
+[Timer]
+OnCalendar=hourly
+AccuracySec=1min
+RandomizedDelaySec=30
+Persistent=true
+Unit=rate-bot.service
+
+[Install]
+WantedBy=timers.target

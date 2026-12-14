@@ -1,0 +1,33 @@
+[Unit]
+Description=Telegram rate bot (USD free market + USDT hourly post)
+Documentation=file:///srv/rate-bot/README.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ratebot
+Group=ratebot
+WorkingDirectory=/srv/rate-bot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /srv/rate-bot/bot.py
+TimeoutStartSec=180
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+ReadWritePaths=/srv/rate-bot
+
+[Install]
+WantedBy=multi-user.target
